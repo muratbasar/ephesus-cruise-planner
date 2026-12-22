@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ephesus Cruise Planner | Port timing</title>
+    <meta
+      name="description"
+      content="Check how much time you have for Ephesus between docking and all aboard, including time to leave the ship and return to port."
+    />
+    <link rel="canonical" href="https://muratbasar.github.io/ephesus-cruise-planner/" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#00655d" />
+          <path d="M9 31L16 16L31 9L24 24Z" fill="none" stroke="white" stroke-width="1.6" />
+          <path d="M16 16L31 9L24 24Z" fill="white" />
+          <circle cx="20" cy="20" r="2.3" fill="#00655d" />
+        </svg>
+        <span>Kuşadası · Port timing</span>
+      </div>
+      <nav aria-label="Project" class="tools">
+        <a href="https://github.com/muratbasar/ephesus-cruise-planner">GitHub</a
+        ><button type="button" id="print-plan" class="secondary">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="1.7"
+            fill="none"
+          >
+            <path d="M6 9V3H18V9M6 17H3V9H21V17H18M6 14H18V21H6ZM16 11.5H18" />
+          </svg>
+          Print
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Ephesus Cruise Planner</h1>
+          <p>
+            Check how much time you have for Ephesus between docking and all aboard, including time
+            to leave the ship and return to port.
+          </p>
+        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="plate"
+          viewBox="0 0 220 118"
+          aria-hidden="true"
+        >
+          <circle cx="111" cy="59" r="55" fill="var(--soft)" />
+          <path
+            d="M14 70H36L49 47H135L160 70H211L190 96H34Z M43 70H163M78 47V30H104V47M52 58h8m10 0h8m10 0h8m10 0h8m10 0h8M26 81H200M22 105q11 -6 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0M141 29l9 4 11 -7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div id="tool">
+        <noscript>Enable JavaScript to use the interactive controls.</noscript>
+        <div class="split">
+          <section class="panel">
+            <h2>Your day in Kuşadası</h2>
+            <p>
+              Start with the example below. Replace both times with the ones your ship gives you for
+              the same day, using one clock throughout.
+            </p>
+            <div class="fields">
+              <label>Docking time<input type="time" id="arrival" value="08:00" required /></label>
+              <label
+                >All aboard<input
+                  type="time"
+                  id="aboard"
+                  value="16:30"
+                  required
+                  aria-describedby="boarding-note"
+              /></label>
+            </div>
+            <p class="muted" id="boarding-note">
+              Use the deadline for being back on board. Scheduled sailing can be later.
+            </p>
+            <div class="fields">
+              <label
+                >Getting ashore (min)<input
+                  id="ashore"
+                  type="number"
+                  min="0"
+                  max="240"
+                  step="1"
+                  value="60"
+                  required
+              /></label>
+              <label
+                >Return margin (min)<input
+                  id="margin"
+                  type="number"
+                  min="0"
+                  max="240"
+                  step="1"
+                  value="90"
+                  required
+              /></label>
+            </div>
+            <p class="muted">
+              The example reserves an hour to disembark and 90 minutes at the port before boarding
+              closes. Allow more for delays or a tender.
+            </p>
+            <button type="button" class="secondary" id="reset-window">Restore example</button>
+          </section>
+          <section class="panel" aria-labelledby="window-title">
+            <h2 id="window-title">Time for a round trip</h2>
+            <div role="status" aria-atomic="true">
+              <p class="stat" id="remaining"></p>
+              <p id="advice"></p>
+            </div>
+            <div id="timeline">
+              <ol class="port-stops">
+                <li><time id="dock-at"></time>Ship docks</li>
+                <li><time id="start-at"></time>Estimated start at the port</li>
+                <li><time id="back-at"></time>Target return to the port</li>
+                <li><time id="board-at"></time>All aboard</li>
+              </ol>
+              <p id="margin-note"></p>
+            </div>
+            <p class="muted">
+              Both routes include transfers in their duration. Confirm the plan with your ship and
+              guide. This estimate cannot guarantee a return time or access during opening hours.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>Your selections stay in this tab. Print a copy to keep them.</p>
+      <a href="https://github.com/muratbasar/ephesus-cruise-planner#planning-references"
+        >Planning references and source code ↗</a
+      >
+    </footer>
+  </body>
+</html>
